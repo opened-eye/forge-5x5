@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Barlow Condensed';src:url('/assets/fonts/barlow-condensed-900.woff2') format('woff2');font-weight:900}
+@font-face{font-family:'Inter';src:url('/assets/fonts/inter-var.woff2') format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+
+/* ---- Maskable icon: 512 stage ---- */
+body.maskable .stage{position:relative;width:512px;height:512px;overflow:hidden;background:radial-gradient(120% 100% at 15% 110%, #3a0910 0%, #0b0b0d 55%, #070709 100%);display:flex;align-items:center;justify-content:center}
+body.maskable .slash{position:absolute;width:900px;height:72px;background:linear-gradient(90deg,transparent,#d91f2b 30%,#ff3947 70%,transparent);transform:rotate(-32deg);top:68px;left:-160px;opacity:.32}
+body.maskable .mark{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;transform:translateY(-4px) scale(.86)}
+body.maskable .num{font-family:'Barlow Condensed';font-weight:900;font-size:280px;line-height:.8;color:#f02b38;letter-spacing:-.01em;transform:translateY(-5px)}
+body.maskable .xt{color:#f4f4f2}
+body.maskable .sub{margin-top:22px;font-family:'Inter';font-weight:800;font-size:26px;letter-spacing:.5em;padding-left:.5em;color:#f4f4f2}
+body.maskable .tag{display:none}
+
+/* ---- Splash: 390px-wide design scaled to device pixels ---- */
+body.splash{background:#070709}
+body.splash .stage{position:relative;width:390px;overflow:hidden;background:
+  radial-gradient(80% 34% at 88% 4%, rgba(240,43,56,.20), transparent 66%),
+  radial-gradient(70% 30% at 4% 96%, rgba(240,43,56,.11), transparent 70%),
+  #070709}
+body.splash .slash{position:absolute;top:24%;left:-30%;width:160%;height:38px;background:linear-gradient(90deg,transparent 4%, rgba(240,43,56,.34) 42%, rgba(255,94,105,.6) 55%, transparent 96%);transform:rotate(-12deg);opacity:.42;filter:blur(.5px)}
+body.splash .mark{position:absolute;left:0;right:0;top:44%;display:flex;flex-direction:column;align-items:center;transform:translateY(-50%)}
+body.splash .num{font-family:'Barlow Condensed';font-weight:900;font-size:176px;line-height:.8;color:#f02b38;letter-spacing:-.01em;transform:translateY(-6px);text-shadow:0 18px 50px rgba(240,43,56,.22)}
+body.splash .xt{color:#f4f4f2}
+body.splash .sub{margin-top:24px;font-family:'Inter';font-weight:800;font-size:20px;letter-spacing:.52em;padding-left:.52em;color:#f4f4f2}
+body.splash .tag{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom, 0px));text-align:center;font-family:'Inter';font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#666671}
+</style></head><body>
+<div class="stage">
+  <div class="slash"></div>
+  <div class="mark"><div class="num">5<span class="xt">×</span>5</div><div class="sub">FORGE</div></div>
+  <div class="tag">StrongLifts 5×5 Tracker</div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || 'maskable';
+document.body.className = mode;
+if (mode === 'splash') {
+  const w = Number(q.get('w')) || 390;
+  const h = Number(q.get('h')) || 844;
+  const scale = w / 390;
+  const stage = document.querySelector('.stage');
+  stage.style.width = '390px';
+  stage.style.height = (h / scale) + 'px';
+  stage.style.transformOrigin = 'top left';
+  stage.style.transform = `scale(${scale})`;
+  document.documentElement.style.width = w + 'px';
+  document.documentElement.style.height = h + 'px';
+  document.body.style.width = w + 'px';
+  document.body.style.height = h + 'px';
+} else {
+  document.documentElement.style.width = '512px';
+  document.documentElement.style.height = '512px';
+  document.body.style.width = '512px';
+  document.body.style.height = '512px';
+}
+document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body></html>
